@@ -1,0 +1,323 @@
+/* STRATOS Premium Stylesheet v3 - Real Petrol Theme */
+
+:root {
+    --primary-color: #0d6efd;
+    --accent-color: #00d2ff;
+    --dark-bg: #0f172a;
+    --card-bg: rgba(15, 23, 42, 0.6);
+    /* Glassmorphism Darker for contrast */
+    --text-color: #f8fafc;
+    --text-muted: #94a3b8;
+}
+
+body {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--text-color);
+    background-color: var(--dark-bg);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* --- Real Petrol Station Background w/ Animation --- */
+body::before {
+    content: "";
+    position: fixed;
+    top: -5%;
+    left: -5%;
+    width: 110%;
+    height: 110%;
+    /* Extra size for zoom movement */
+    /* Fixed Background with Subtle Breathing */
+    background-image: url('../images/bg1.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -3;
+    filter: brightness(0.4) contrast(1.05);
+    /* Slightly clearer than before */
+
+    will-change: transform;
+    animation: breatheScale 30s infinite alternate ease-in-out;
+}
+
+/* --- Atmospheric Overlay System --- */
+#stratos-ambient {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -2;
+    overflow: hidden;
+}
+
+/* 1. Light Sweep (Passing Cars / Station Lights) */
+.light-sweep {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(115deg,
+            transparent 40%,
+            rgba(255, 255, 255, 0.03) 45%,
+            rgba(0, 210, 255, 0.05) 50%,
+            rgba(255, 255, 255, 0.03) 55%,
+            transparent 60%);
+    animation: lightPass 25s infinite linear;
+}
+
+/* 2. Vignette Pulse (Focus) */
+.vignette-pulse {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 30%, rgba(15, 23, 42, 0.7) 100%);
+    opacity: 0.8;
+    animation: vignetteBreathe 10s infinite alternate ease-in-out;
+}
+
+/* --- Dynamic Background Overrides --- */
+
+/* Login / Register */
+body.bg-login::before {
+    background-image: url('../images/login.jpg');
+}
+
+/* Dashboard (Admin & Customer) */
+body.bg-dashboard::before {
+    background-image: url('../images/dashboard.jpg');
+}
+
+/* Customer Sections */
+body.bg-cust-fuel::before {
+    background-image: url('../images/cust_fuel.jpg');
+}
+
+body.bg-cust-mart::before {
+    background-image: url('../images/cust_mart.jpg');
+}
+
+body.bg-cust-order::before {
+    background-image: url('../images/cust_order.jpg');
+}
+
+body.bg-cust-reward::before {
+    background-image: url('../images/cust_reward.jpg');
+}
+
+body.bg-cust-contact::before {
+    background-image: url('../images/cust_contact.jpg');
+}
+
+/* Admin Sections */
+body.bg-admin-order::before {
+    background-image: url('../images/admin_order.jpg');
+}
+
+body.bg-admin-product::before {
+    background-image: url('../images/admin_product.jpg');
+}
+
+body.bg-admin-message::before {
+    background-image: url('../images/admin_message.jpg');
+}
+
+/* Subtle Overlay Gradient */
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Dark at bottom (form area), lighter top */
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.4) 50%, rgba(15, 23, 42, 0.2) 100%);
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* --- Premium Animations --- */
+
+/* Extremely Subtle Scale (Breathing) */
+@keyframes breatheScale {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.03);
+    }
+}
+
+/* Passing Light Effect */
+@keyframes lightPass {
+    0% {
+        transform: translate(-30%, -30%) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(10%, 10%) rotate(0deg);
+    }
+}
+
+/* Subtle Darkening Pulse */
+@keyframes vignetteBreathe {
+    0% {
+        opacity: 0.7;
+    }
+
+    100% {
+        opacity: 0.9;
+    }
+}
+
+/* Navbar */
+.navbar-custom {
+    background-color: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo-img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Cards - Premium Glass Effect */
+.card-custom {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    border-radius: 16px;
+    color: white;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-custom:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Text Fixes */
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+.text-white {
+    color: #fff !important;
+}
+
+/* Auth Container - The "Form Card" */
+.auth-container {
+    max-width: 480px;
+    margin: 60px auto;
+    padding: 40px;
+
+    background: rgba(20, 30, 50, 0.65);
+    /* More opaque for readability */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border-radius: 24px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    /* Entrance Animation */
+    animation: fadeInUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-control,
+.input-group-text,
+.form-select {
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white !important;
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.15);
+    color: white;
+}
+
+/* Input Focus Glow Animation */
+.input-group:focus-within .input-group-text {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, #0d6efd 0%, #0099ff 100%);
+    border: none;
+    padding: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px -1px rgba(13, 110, 253, 0.2);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0b5ed7 0%, #0088xe 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(13, 110, 253, 0.3);
+}
+
+/* Footer */
+footer {
+    background-color: rgba(15, 23, 42, 0.95) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 20px;
+}
+
+/* Utilities */
+.text-grad {
+    background: linear-gradient(to right, #fff, #cbd5e1);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Product Image Animations */
+.product-img-animate {
+    transition: all 0.4s ease;
+    transform: scale(0.98);
+    opacity: 0;
+    animation: fadeInScale 0.6s forwards;
+}
+
+@keyframes fadeInScale {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.card-custom:hover .product-img-animate {
+    transform: scale(1.05); /* Gentle Max Zoom */
+}
+
+/* Orange/Blue Border Glow on Hover */
+.card-custom:hover {
+    box-shadow: 0 15px 40px rgba(13, 110, 253, 0.15), 0 0 0 1px rgba(255, 165, 0, 0.3);
+}
